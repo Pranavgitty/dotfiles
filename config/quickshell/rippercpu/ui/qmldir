@@ -1,0 +1,16 @@
+module ui
+singleton Theme 1.0 Theme.qml
+Backend 1.0 Backend.qml
+HudText 1.0 HudText.qml
+HudButton 1.0 HudButton.qml
+Slot 1.0 Slot.qml
+Ladder 1.0 Ladder.qml
+Graph 1.0 Graph.qml
+ProcRow 1.0 ProcRow.qml
+ProcList 1.0 ProcList.qml
+Veil 1.0 Veil.qml
+Header 1.0 Header.qml
+ProcTab 1.0 ProcTab.qml
+SysInfoTab 1.0 SysInfoTab.qml
+LogsTab 1.0 LogsTab.qml
+Reveal 1.0 Reveal.qml

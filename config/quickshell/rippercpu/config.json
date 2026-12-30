@@ -1,0 +1,6 @@
+{
+  "tickMs": 900,
+  "topN": 20,
+  "animations": true,
+  "confirmKill": true
+}

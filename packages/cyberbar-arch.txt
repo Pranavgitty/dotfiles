@@ -1,0 +1,16 @@
+# Core Quickshell CyberBar packages for Arch Linux and CachyOS.
+quickshell
+hyprsunset
+brightnessctl
+pavucontrol
+networkmanager
+bluez
+bluez-utils
+upower
+power-profiles-daemon
+hyprlock
+curl
+pipewire
+pipewire-pulse
+wireplumber
+ttf-nerd-fonts-symbols

@@ -1,0 +1,5 @@
+# CyberNotif package requirements on Arch Linux and CachyOS.
+quickshell
+mpv
+libnotify
+ttf-nerd-fonts-symbols

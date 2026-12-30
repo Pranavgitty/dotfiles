@@ -1,0 +1,15 @@
+#!/bin/sh
+# rippercpu [toggle|open|close] : CyberArch-style process manager HUD (Quickshell).
+# Runs as its own `qs -c rippercpu` instance; nothing stays resident when closed.
+is_open() { pgrep -f '^qs -c rippercpu' >/dev/null; }
+do_close() {
+    qs -c rippercpu ipc call hud close >/dev/null 2>&1
+    for _ in 1 2 3 4 5 6 7 8; do is_open || return 0; sleep 0.2; done
+    pkill -TERM -f '^qs -c rippercpu'; sleep 0.3; pkill -KILL -f '^qs -c rippercpu' 2>/dev/null; true
+}
+case "${1:-toggle}" in
+    close)  is_open && do_close ;;
+    open)   is_open || exec qs -c rippercpu -n ;;
+    toggle) if is_open; then do_close; else exec qs -c rippercpu -n; fi ;;
+    *) echo "usage: rippercpu [toggle|open|close]" >&2; exit 2 ;;
+esac

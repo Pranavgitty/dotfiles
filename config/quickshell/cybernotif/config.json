@@ -1,0 +1,8 @@
+{
+  "lifetimeMs": 3000,
+  "maxFrames": 8,
+  "animations": true,
+  "sound": false,
+  "volume": 35,
+  "monitor": ""
+}

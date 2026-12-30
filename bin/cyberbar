@@ -1,0 +1,9 @@
+#!/bin/sh
+# cyberbar [start|stop|reload|popup <name>] : CyberBar top panel (Quickshell).
+case "${1:-start}" in
+    start)  pgrep -f '^qs -c cyberbar' >/dev/null || qs -c cyberbar -n ;;
+    stop)   pkill -TERM -f '^qs -c cyberbar' ;;
+    reload) exec qs -c cyberbar ipc call bar reload ;;
+    popup)  exec qs -c cyberbar ipc call bar popup "$2" ;;   # wifi bt power cal bat vol bright notif
+    *)      echo "usage: cyberbar [start|stop|reload|popup <name>]" >&2; exit 1 ;;
+esac

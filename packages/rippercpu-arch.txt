@@ -1,0 +1,4 @@
+# Quickshell HUD and its Python/Linux inventory backend.
+quickshell
+python
+pciutils

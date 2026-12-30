@@ -1,0 +1,6 @@
+cyber-setup-backup/
+
+# Personal media and fonts with separate redistribution terms.
+config/quickshell/cybernotif/assets/audio/notif.mp3
+config/quickshell/cybernotif/assets/fonts/Navine-SemiCondensed.ttf
+config/quickshell/cybernotif/assets/fonts/supermolot-neue.ttf

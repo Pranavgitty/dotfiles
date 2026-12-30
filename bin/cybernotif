@@ -1,0 +1,19 @@
+#!/bin/sh
+# cybernotif [start|stop|read|dismiss|test] : CyberArch-style notification popups (Quickshell).
+# Must own org.freedesktop.Notifications (started from execs.lua).
+owner() { busctl --user list 2>/dev/null | awk '$1=="org.freedesktop.Notifications"{print $3}'; }
+case "${1:-start}" in
+    start)
+        pgrep -f '^qs -c cybernotif' >/dev/null || qs -c cybernotif -n ;;
+    stop)    pkill -TERM -f '^qs -c cybernotif' ;;
+    read)    exec qs -c cybernotif ipc call notif read ;;
+    dismiss) exec qs -c cybernotif ipc call notif dismiss ;;
+    close)   exec qs -c cybernotif ipc call notif close ;;
+    hud)     exec qs -c cybernotif ipc call hud toggle ;;
+    click)   R="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+             [ -e "$R/cybernotif.shown" ] && qs -c cybernotif ipc call notif close
+             [ -e "$R/cybernotif.hud" ] && qs -c cybernotif ipc call hud click
+             exit 0 ;;
+    test)    exec notify-send -a "CyberArch" "Wake up, samurai" "We have a city to burn." ;;
+    *) echo "usage: cybernotif [start|stop|read|dismiss|close|click|hud|test]" >&2; exit 2 ;;
+esac
