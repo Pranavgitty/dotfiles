@@ -21,6 +21,8 @@ cd dotfiles
 ./scripts/install-rippercpu.sh
 ./scripts/install-cyberbar.sh --dry-run
 ./scripts/install-cyberbar.sh
+./scripts/install-hyprland-integration.sh --dry-run
+./scripts/install-hyprland-integration.sh
 ```
 
 CyberNotif should be installed and started before CyberBar. RipperCPU is used
@@ -28,8 +30,9 @@ by CyberBar's CPU, memory, and disk interactions. Each script backs up
 conflicting config targets before linking. Read the
 [`config/quickshell/cyberbar/README.md`](config/quickshell/cyberbar/README.md),
 [`config/quickshell/cybernotif/README.md`](config/quickshell/cybernotif/README.md),
-and [`config/quickshell/rippercpu/README.md`](config/quickshell/rippercpu/README.md)
-for component behavior, integrations, and startup details.
+[`config/quickshell/rippercpu/README.md`](config/quickshell/rippercpu/README.md),
+and [`config/hyprland/README.md`](config/hyprland/README.md) for component
+behavior, integrations, and startup details.
 
 ### Planned next components
 
@@ -38,8 +41,7 @@ reviewable steps:
 
 - Quickshell media HUD (`radioport`), keybind help
   (`keydeck`), and wallpaper switcher (`hywal`).
-- Hyprland Lua startup, layer blur, and personal shortcuts. Super+Space currently
-  opens Rofi, the separate app launcher.
+- Remaining Hyprland shortcuts and system-specific startup integration.
 - The `cybertheme` apply/revert tooling and GTK, Qt, terminal, VS Code, and HyprFM
   styling.
 - The custom Brave theme, Obsidian theme, and CyberArch cursor setup.

@@ -1,0 +1,2 @@
+# Rofi application launcher used by the Super+Space shortcut.
+rofi
